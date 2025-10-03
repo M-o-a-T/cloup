@@ -21,38 +21,18 @@
 
 .. docs-index-start
 
-.. |pypi-release| image:: https://img.shields.io/pypi/v/cloup.svg
+.. |pypi-release| image:: https://img.shields.io/pypi/v/asynccloup.svg
     :alt: Latest release on PyPI
-    :target: https://pypi.org/project/cloup/
+    :target: https://pypi.org/project/asynccloup/
 
-.. |tests-status| image:: https://github.com/janLuke/cloup/workflows/Tests/badge.svg
-    :alt: Tests status
-    :target: https://github.com/janLuke/cloup/actions?query=workflow%3ATests
-
-.. |coverage| image:: https://codecov.io/github/janLuke/cloup/coverage.svg?branch=master
-    :alt: Coverage Status
-    :target: https://app.codecov.io/github/janluke/cloup/tree/master
-
-.. |python-versions| image:: https://img.shields.io/pypi/pyversions/cloup.svg
+.. |python-versions| image:: https://img.shields.io/pypi/pyversions/asynccloup.svg
     :alt: Supported versions
-    :target: https://pypi.org/project/cloup
-
-.. |dev-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=latest
-    :alt: Documentation Status (master branch)
-    :target: https://cloup.readthedocs.io/en/latest/
-
-.. |release-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=stable
-    :alt: Documentation Status (latest release)
-    :target: https://cloup.readthedocs.io/en/stable/
-
-.. |downloads| image:: https://static.pepy.tech/personalized-badge/cloup?period=week&units=international_system&left_color=grey&right_color=blue&left_text=downloads%20/%20week
-    :alt: PyPI - Downloads
-    :target: https://pepy.tech/project/cloup
+    :target: https://pypi.org/project/asynccloup
 
 ========
 Overview
 ========
-|pypi-release| |downloads| |tests-status| |coverage| |dev-docs|
+|pypi-release|
 
 **AsyncCloup** is a **Cloup** fork that works with `AsyncClick
 <https://github.com/python-trio/asyncclick>` instead of
@@ -126,9 +106,9 @@ A simple example
         option('--pluto', help='This text should describe the option --pluto.'),
         constraint=RequireAtLeast(1),
     )
-    def cmd(**kwargs):
+    async def cmd(**kwargs):
         """This is the command description."""
-        pass
+        await anyio.sleep(1)
 
     if __name__ == '__main__':
         cmd(prog_name='invoked-command')
@@ -157,10 +137,13 @@ This simple example just scratches the surface. Read more in the documentation
 Links
 =====
 
-* Documentation (release_ | development_)
-* `Changelog <https://cloup.readthedocs.io/en/stable/pages/changelog.html>`_
-* `GitHub repository <https://github.com/janLuke/cloup>`_
-* `Q&A and discussions <https://github.com/janLuke/cloup/discussions>`_
+* `GitHub repository <https://github.com/M-o-a-T/asynccloup>`_
+* `Async-specific issues <https://github.com/M-o-a-T/asynccloup/issues>`_
+* `Cloup <https://github.com/janLuke/cloup>`_
+* `AsyncClick <https://github.com/M-o-a-T/asyncclick>`_
 
-.. _release: https://cloup.readthedocs.io/en/stable/#user-guide
-.. _development: https://cloup.readthedocs.io/en/latest/#user-guide
+99% of Cloup's documentation applies to AsyncCloup.
+Thus replicating it doesn't seem to be necessary.
+Thus, please refer to their examples; feel fre to liberally
+sprinkle ``async`` and ``await`` onto your code, and don't
+hesitate to file an issue if something doesn't work.
