@@ -9,25 +9,9 @@ Homepage: https://github.com/M-o-a-T/asynccloup
 Package: python3-asynccloup
 Architecture: all
 Depends: ${misc:Depends}, ${python3:Depends}
-Description: Adds features to AsyncClick: option groups, constraints, sub
- .. docs-index-start
- .
- .. |pypi-release| image:: https://img.shields.io/pypi/v/cloup.svg
-     :alt: Latest release on PyPI
-     :target: https://pypi.org/project/cloup/
- .
- .. |tests-status| image:: https://github.com/janLuke/cloup/workflows/Tests/badge.svg
-     :alt: Tests status
-     :target: https://github.com/janLuke/cloup/actions?query=workflow%3ATests
- .
- .. |coverage| image:: https://codecov.io/github/janLuke/cloup/coverage.svg?branch=master
-     :alt: Coverage Status
-     :target: https://app.codecov.io/github/janluke/cloup/tree/master
- .
- .. |python-versions| image:: https://img.shields.io/pypi/pyversions/cloup.svg
-     :alt: Supported versions
-     :target: https://pypi.org/project/cloup
- .
- .. |dev-docs| image:: https://readthedocs.org/projects/cloup/badge/?version=latest
-     :alt: Documentation Status (master branch)
-
+Description: Adds features to AsyncClick
+  AsyncClick adds option groups, constraints, subcommand aliases and sections,
+  a themeable HelpFormatter, and suggestions (when commands are mistyped)
+  to AsyncClick.
+  .
+  AsyncCloup is to Cloup what AsyncClick is to Click.
