@@ -1,9 +1,13 @@
-from click import Argument, Option
+from asyncclick import Argument, Option
 
-from cloup.constraints.common import (
+from asynccloup.constraints.common import (
     format_param, format_param_list, get_param_label, join_with_and, param_value_is_set,
 )
 from tests.util import bool_opt, flag_opt, int_opt, parametrize, multi_opt, tuple_opt
+
+import pytest
+
+pytestmark = pytest.mark.anyio
 
 
 @parametrize(
@@ -22,7 +26,7 @@ from tests.util import bool_opt, flag_opt, int_opt, parametrize, multi_opt, tupl
     (multi_opt,     (1, 2),     True),
     ids=lambda val: val.__name__ if callable(val) else None,
 )
-def test_param_value_is_set(param_type, value, expected):
+async def test_param_value_is_set(param_type, value, expected):
     param = param_type(['-o'])
     actual = param_value_is_set(param, value)
     assert actual == expected

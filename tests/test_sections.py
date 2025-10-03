@@ -1,12 +1,12 @@
 """Test for the "subcommand sections" feature/module."""
-import click
+import asyncclick as click
 import pytest
-from click import pass_context
+from asyncclick import pass_context
 
-import cloup
-from cloup import Section
-from cloup._util import pick_non_missing, reindent
-from cloup.typing import MISSING
+import asynccloup as cloup
+from asynccloup import Section
+from asynccloup._util import pick_non_missing, reindent
+from asynccloup.typing import MISSING
 from tests.util import new_dummy_func, pick_first_bool
 
 

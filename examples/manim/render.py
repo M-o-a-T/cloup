@@ -1,8 +1,8 @@
 from pprint import pprint
 
-import cloup
-from cloup import argument, command, option, option_group
-from cloup.constraints import ErrorFmt, mutually_exclusive
+import asynccloup as cloup
+from asynccloup import argument, command, option, option_group
+from asynccloup.constraints import ErrorFmt, mutually_exclusive
 
 
 @command(aliases=["r", "re"])

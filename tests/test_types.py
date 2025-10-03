@@ -1,8 +1,8 @@
 import pathlib
 
-import click
+import asyncclick as click
 
-import cloup
+import asynccloup as cloup
 
 
 def test_path():

@@ -5,16 +5,16 @@ import inspect
 from textwrap import dedent
 from typing import Optional
 
-import click
+import asyncclick as click
 import pytest
 
-from cloup import HelpFormatter
-from cloup.formatting import HelpSection, unstyled_len
-from cloup.formatting.sep import (
+from asynccloup import HelpFormatter
+from asynccloup.formatting import HelpSection, unstyled_len
+from asynccloup.formatting.sep import (
     Hline, RowSepIf, RowSepPolicy, multiline_rows_are_at_least
 )
-from cloup.styling import HelpTheme, Style
-from cloup.typing import Possibly
+from asynccloup.styling import HelpTheme, Style
+from asynccloup.typing import Possibly
 from tests.util import parametrize
 
 LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."

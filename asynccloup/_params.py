@@ -1,7 +1,7 @@
-import click
-from click.decorators import _param_memo
+import asyncclick as click
+from asyncclick.decorators import _param_memo
 
-from cloup._util import click_version_ge_8_2
+from asynccloup._util import click_version_ge_8_2
 
 
 def make_arg_metavar(arg, ctx) -> str:

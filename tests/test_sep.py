@@ -2,7 +2,7 @@ from functools import partial
 
 import pytest
 
-from cloup.formatting.sep import (
+from asynccloup.formatting.sep import (
     Hline, RowSepIf, count_multiline_rows, multiline_rows_are_at_least
 )
 

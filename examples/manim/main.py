@@ -3,15 +3,15 @@ Example based on the CLI of Manim Community, which actually uses Cloup.
 This example shows how a real-world application could look like and serves to me
 as a test bench for trying out styling and formatting.
 """
-import cloup
-from cloup import (
+import asynccloup as cloup
+from asynccloup import (
     Color,
     Context,
     HelpFormatter,
     HelpTheme,
     Style,
 )
-from cloup.formatting.sep import RowSepIf, multiline_rows_are_at_least
+from asynccloup.formatting.sep import RowSepIf, multiline_rows_are_at_least
 from config import config
 from render import render
 

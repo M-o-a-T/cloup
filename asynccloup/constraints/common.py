@@ -3,7 +3,7 @@ Useful functions used to implement constraints and predicates.
 """
 from typing import Any, Dict, Iterable, List, Sequence
 
-from click import Argument, Context, Option, Parameter
+from asyncclick import Argument, Context, Option, Parameter
 
 
 def param_value_is_set(param: Parameter, value: Any) -> bool:

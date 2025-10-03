@@ -3,9 +3,9 @@ from typing import (
     Any, Callable, Optional, Sequence, TypeVar, Union, cast, overload,
 )
 
-import click
+import asyncclick as click
 
-from cloup._util import (
+from asynccloup._util import (
     FrozenSpace, check_arg, class_name,
     first_bool, make_one_line_repr, make_repr, pluralize, reindent,
 )
@@ -201,7 +201,7 @@ class Constraint(abc.ABC):
         from ._support import constrained_params
         # TODO: remove this check in the future
         if not callable(param_adders[0]):
-            from cloup import __version__
+            from asynccloup import __version__
             raise TypeError(reindent(f"""\n
                 since Cloup v0.9, calling a constraint has a completely different
                 semantics and takes parameter decorators as arguments, see:

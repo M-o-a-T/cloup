@@ -1,9 +1,9 @@
 import inspect
 
-import click
+import asyncclick as click
 import pytest
 
-from cloup.styling import Color, HelpTheme, Style
+from asynccloup.styling import Color, HelpTheme, Style
 
 
 def test_help_theme_copy_with():

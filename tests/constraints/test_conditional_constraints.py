@@ -3,15 +3,17 @@ from typing import Optional
 from unittest.mock import Mock
 
 import pytest
-from click import Context
+from asyncclick import Context
 from pytest import mark
 
-from cloup.constraints import ConstraintViolated, If
-from cloup.constraints.conditions import (
+from asynccloup.constraints import ConstraintViolated, If
+from asynccloup.constraints.conditions import (
     AllSet, AnySet, Equal, IsSet, Predicate, _And, _Or
 )
 from tests.constraints.test_constraints import FakeConstraint
 from tests.util import make_context, parametrize, mock_repr
+
+pytestmark = pytest.mark.anyio
 
 
 class FakePredicate(Predicate):
@@ -39,8 +41,8 @@ class FakePredicate(Predicate):
 
 class TestIf:
 
-    def test_help(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
+    async def test_help(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
         condition = FakePredicate(desc='<condition>')
         then_branch = FakeConstraint(help='<a>')
         else_branch = FakeConstraint(help='<b>')
@@ -55,10 +57,10 @@ class TestIf:
     @mark.parametrize(
         'else_is_provided', [True, False], ids=['else_given', 'else_missing']
     )
-    def test_branches_check_methods_are_called_correctly(
+    async def test_branches_check_methods_are_called_correctly(
         self, sample_cmd, condition_is_true, else_is_provided
     ):
-        ctx = make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
+        ctx = await make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
         param_names = ['arg1', 'bool_opt']
         params = sample_cmd.get_params_by_name(param_names)
 
@@ -85,8 +87,8 @@ class TestIf:
             if else_is_provided:
                 else_branch.check_values.assert_called_once_with(params, ctx=ctx)
 
-    def test_error_message(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
+    async def test_error_message(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'arg1 --str-opt=ciao --bool-opt=0')
         dummy_params = ['arg1', 'bool_opt']
         then_branch = FakeConstraint(satisfied=False, error='<then_error>')
         else_branch = FakeConstraint(satisfied=False, error='<else_error>')
@@ -214,13 +216,13 @@ class TestIsSet:
         pytest.param('mul2',     False, id='unprovided multi-option'),
         pytest.param('tuple',    False, id='unprovided option with nargs>1'),
     )
-    def test_evaluation(self, sample_cmd, param, is_set):
-        ctx = make_context(sample_cmd, self.SHELL_INPUT)
+    async def test_evaluation(self, sample_cmd, param, is_set):
+        ctx = await make_context(sample_cmd, self.SHELL_INPUT)
         assert IsSet(param)(ctx) == is_set
         assert ~IsSet(param)(ctx) != is_set
 
-    def test_descriptions(self, sample_cmd):
-        ctx = make_context(sample_cmd, '')
+    async def test_descriptions(self, sample_cmd):
+        ctx = await make_context(sample_cmd, '')
         assert IsSet('arg1').desc(ctx) == 'ARG1 is set'
         assert IsSet('str_opt').desc(ctx) == '--str-opt is set'
         assert IsSet('arg1').neg_desc(ctx) == 'ARG1 is not set'
@@ -243,16 +245,16 @@ class TestIsSet:
 
 
 class TestEqual:
-    def test_evaluation(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
+    async def test_evaluation(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
         for name, value in ctx.params.items():
             assert Equal(name, value)(ctx)
             assert not Equal(name, 'blah')(ctx)
             assert not (~Equal(name, value))(ctx)
             assert ~Equal(name, 'blah')(ctx)
 
-    def test_descriptions(self, sample_cmd):
-        ctx = make_context(sample_cmd, '')
+    async def test_descriptions(self, sample_cmd):
+        ctx = await make_context(sample_cmd, '')
         p = Equal('arg1', 'value')
         assert p.desc(ctx) == 'ARG1="value"'
         assert p.neg_desc(ctx) == 'ARG1!="value"'
@@ -264,8 +266,8 @@ class TestEqual:
 
 
 class TestAllSet:
-    def test_evaluation_of_true_predicates(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
+    async def test_evaluation_of_true_predicates(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
         set_params = ['arg1', 'bool_opt', 'flag', 'tuple']
         for n in range(1, len(set_params)):
             for param_group in combinations(set_params, n):
@@ -273,16 +275,16 @@ class TestAllSet:
                 assert true(ctx), param_group
                 assert not (~true)(ctx), param_group
 
-    def test_evaluation_of_false_predicates(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
+    async def test_evaluation_of_false_predicates(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
         param_groups = [('arg1', 'arg2'), ('arg1', 'int_opt'), ('arg2', 'str_opt')]
         for param_group in param_groups:
             false = AllSet(*param_group)
             assert not false(ctx), param_group
             assert (~false)(ctx), param_group
 
-    def test_descriptions(self, sample_cmd):
-        ctx = make_context(sample_cmd, '')
+    async def test_descriptions(self, sample_cmd):
+        ctx = await make_context(sample_cmd, '')
         assert AllSet('arg1').desc(ctx) == 'ARG1 is set'
         assert AllSet('arg1').neg_desc(ctx) == 'ARG1 is not set'
 
@@ -310,8 +312,8 @@ class TestAllSet:
 
 
 class TestAnySet:
-    def test_evaluation(self, sample_cmd):
-        ctx = make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
+    async def test_evaluation(self, sample_cmd):
+        ctx = await make_context(sample_cmd, 'xxx --bool-opt=0 --flag --tuple 1 2')
         set_params = ['arg1', 'bool_opt', 'flag', 'tuple']
         unset_params = ['arg2', 'int_opt', 'str_opt']
         for set_param in set_params:
@@ -322,8 +324,8 @@ class TestAnySet:
         assert not false(ctx)
         assert (~false)(ctx)
 
-    def test_descriptions(self, sample_cmd):
-        ctx = make_context(sample_cmd, '')
+    async def test_descriptions(self, sample_cmd):
+        ctx = await make_context(sample_cmd, '')
         assert AnySet('arg1').desc(ctx) == 'ARG1 is set'
         assert AnySet('arg1').neg_desc(ctx) == 'ARG1 is not set'
 

@@ -2,7 +2,7 @@
 
 import os
 
-import cloup
+import asynccloup as cloup
 
 
 PROJ_DIR = os.path.abspath(os.path.join(__file__, '..', '..'))
@@ -20,7 +20,7 @@ extensions = [
 ]
 
 # General information about the project.
-project = 'cloup'
+project = 'asynccloup'
 copyright = "2020, Gianluca Gippetto"
 author = "Gianluca Gippetto"
 issues_github_path = "janLuke/cloup"
@@ -46,7 +46,7 @@ typehints_fully_qualified = False
 
 # Autoapi
 autoapi_type = 'python'
-autoapi_dirs = [os.path.join(PROJ_DIR, 'cloup')]
+autoapi_dirs = [os.path.join(PROJ_DIR, 'asynccloup')]
 autoapi_template_dir = '_autoapi_templates'
 templates_path = [autoapi_template_dir]
 autoapi_keep_files = True
@@ -78,7 +78,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 
 # -- Options for HTML output ---------------------------------------------------
-html_title = f"cloup v{version}"
+html_title = f"asynccloup v{version}"
 html_theme = "furo"
 html_theme_options = {
     "light_logo": "logo.svg",
@@ -136,6 +136,6 @@ htmlhelp_basename = 'cloupdoc'
 # [howto, manual, or own class]).
 latex_documents = [
     (master_doc, 'cloup.tex',
-     'cloup Documentation',
+     'asynccloup Documentation',
      'Gianluca Gippetto', 'manual'),
 ]

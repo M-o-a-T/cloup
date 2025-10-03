@@ -2,11 +2,11 @@ from contextlib import contextmanager
 from typing import Iterable, List
 from unittest.mock import Mock
 
-import click
+import asyncclick as click
 import pytest
 
-import cloup
-from cloup import Context
+import asynccloup as cloup
+from asynccloup import Context
 
 
 def pick_first_bool(args: Iterable, *, default: bool) -> bool:

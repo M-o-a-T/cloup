@@ -1,10 +1,10 @@
 import re
 
-import click
+import asyncclick as click
 import pytest
 
-import cloup
-from cloup._util import reindent
+import asynccloup as cloup
+from asynccloup._util import reindent
 from tests.util import new_dummy_func
 
 

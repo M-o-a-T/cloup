@@ -1,7 +1,7 @@
 from typing import Iterable, Sequence, TYPE_CHECKING
 
-import click
-from click import Context, Parameter
+import asyncclick as click
+from asyncclick import Context, Parameter
 
 from .common import join_param_labels
 

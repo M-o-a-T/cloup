@@ -1,6 +1,6 @@
 # flake8: noqa E128
-import cloup
-from cloup import Section, argument, option, option_group
+import asynccloup as cloup
+from asynccloup import Section, argument, option, option_group
 
 
 def make_example_group(align_sections):

@@ -1,6 +1,6 @@
 import os
 
-import cloup
+import asynccloup as cloup
 
 
 @cloup.group(

@@ -1,16 +1,16 @@
 from unittest.mock import Mock
 
-import click
+import asyncclick as click
 import pytest
-from click import Argument, Option
+from asyncclick import Argument, Option
 
-import cloup
-from cloup import Context
-from cloup._util import pick_non_missing, reindent
-from cloup.constraints import (
+import asynccloup as cloup
+from asynccloup import Context
+from asynccloup._util import pick_non_missing, reindent
+from asynccloup.constraints import (
     Constraint, RequireAtLeast, mutually_exclusive, require_all, require_one
 )
-from cloup.typing import MISSING
+from asynccloup.typing import MISSING
 from tests.constraints.test_constraints import FakeConstraint
 from tests.util import new_dummy_func, pick_first_bool
 
@@ -37,8 +37,9 @@ class TestConstraintMixin:
     pytest.param(True, id="with_consistency_checks"),
     pytest.param(False, id="without_consistency_checks")
 ])
-def test_constraints_are_checked_according_to_protocol(
-    runner, command_type, do_check_consistency
+@pytest.mark.anyio
+async def test_constraints_are_checked_according_to_protocol(
+    arunner, command_type, do_check_consistency
 ):
     constraints = [
         Mock(spec_set=Constraint, wraps=FakeConstraint())
@@ -64,7 +65,8 @@ def test_constraints_are_checked_according_to_protocol(
         cmd.add_command(cloup.Command(name="dummy", callback=lambda: 0))
         shell += ' dummy'
 
-    result = runner.invoke(cmd, args=shell.split())
+    result = await arunner.invoke(cmd, args=shell.split(),
+                                  catch_exceptions=False)
 
     assert result.output.strip() == '1, None, 2, None'
     for constr, opt_names in zip(constraints, [['a', 'b'], ['c', 'd'], ['a', 'c']]):

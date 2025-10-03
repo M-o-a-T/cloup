@@ -54,6 +54,10 @@ Overview
 ========
 |pypi-release| |downloads| |tests-status| |coverage| |dev-docs|
 
+**AsyncCloup** is a **Cloup** fork that works with `AsyncClick
+<https://github.com/python-trio/asyncclick>` instead of
+Click. This should be a drop-in change.
+
 **Cloup** — originally from "**Cl**\ick + option gr\ **oup**\s" — enriches
 `Click <https://github.com/pallets/click>`_ with several features that make it
 more expressive and configurable:

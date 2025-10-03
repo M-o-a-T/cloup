@@ -1,13 +1,13 @@
 from typing import Optional
 
-import click
+import asyncclick as click
 import pytest
 
-import cloup
-from cloup import Color, Group, HelpTheme, Style
-from cloup._util import first_bool, identity, reindent
-from cloup.styling import IStyle
-from cloup.typing import MISSING
+import asynccloup as cloup
+from asynccloup import Color, Group, HelpTheme, Style
+from asynccloup._util import first_bool, identity, reindent
+from asynccloup.styling import IStyle
+from asynccloup.typing import MISSING
 
 
 @pytest.fixture(params=["section", "init_arg"])
@@ -105,8 +105,8 @@ def test_command_name_resolution_with_token_normalization_function(cli):
 
 @pytest.mark.parametrize('alias', ['install', 'i', 'add'])
 def test_command_resolution_with_cloup_subcommand(cli, runner, alias):
-    res = runner.invoke(cli, [alias, 'cloup'])
-    assert res.output.strip() == 'install cloup'
+    res = runner.invoke(cli, [alias, 'asynccloup'])
+    assert res.output.strip() == 'install asynccloup'
 
 
 @pytest.mark.parametrize('alias', ['clear', 'clr'])

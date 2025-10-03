@@ -8,7 +8,7 @@ is not (at the moment) enforced.
 import abc
 from typing import Any, Dict, Generic, TypeVar
 
-import click
+import asyncclick as click
 
 from ._support import ensure_constraints_support
 from .common import (

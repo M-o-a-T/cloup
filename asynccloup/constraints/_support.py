@@ -3,7 +3,7 @@ from typing import (
     TYPE_CHECKING, Tuple, Union,
 )
 
-import click
+import asyncclick as click
 
 from ._core import Constraint
 from .common import join_param_labels
@@ -11,7 +11,7 @@ from .._util import first_bool
 from ..typing import Decorator, F
 
 if TYPE_CHECKING:
-    from cloup import HelpFormatter, OptionGroup
+    from asynccloup import HelpFormatter, OptionGroup
 
 
 class BoundConstraintSpec(NamedTuple):
@@ -174,13 +174,13 @@ class ConstraintMixin:
         self.all_constraints = self.optgroup_constraints + self.param_constraints
         """All constraints applied to parameter/option groups of this command."""
 
-    def parse_args(self, ctx: click.Context, args: List[str]) -> List[str]:
+    async def parse_args(self, ctx: click.Context, args: List[str]) -> List[str]:
         # Check constraints' consistency *before* parsing
         if not ctx.resilient_parsing and Constraint.must_check_consistency(ctx):
             for constr in self.all_constraints:
                 constr.check_consistency()
 
-        args = super().parse_args(ctx, args)  # type: ignore
+        args = await super().parse_args(ctx, args)  # type: ignore
 
         # Skip constraints checking if the user wants to see --help for subcommand
         # or if resilient parsing is enabled

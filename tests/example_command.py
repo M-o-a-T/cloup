@@ -1,11 +1,11 @@
 # flake8: noqa E128
 from typing import cast
 
-import click
+import asyncclick as click
 
-import cloup
-from cloup import Command, HelpFormatter, argument, option, option_group
-from cloup.constraints import AcceptAtMost, If, RequireAtLeast
+import asynccloup as cloup
+from asynccloup import Command, HelpFormatter, argument, option, option_group
+from asynccloup.constraints import AcceptAtMost, If, RequireAtLeast
 
 
 def make_example_command(

@@ -8,11 +8,11 @@ NOTE: the goal of this example is to showcase Cloup's option groups and constrai
 """
 from pprint import pprint
 
-from click import Choice
+from asyncclick import Choice
 
-import cloup
-from cloup import option, option_group
-from cloup.constraints import (
+import asynccloup as cloup
+from asynccloup import option, option_group
+from asynccloup.constraints import (
     Equal, If, RequireAtLeast, RequireExactly, constraint, mutually_exclusive,
 )
 

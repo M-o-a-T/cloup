@@ -8,21 +8,21 @@ from typing import (
     Tuple, Union,
 )
 
-from cloup._util import click_version_ge_8_1
-from cloup.formatting._util import unstyled_len
+from asynccloup._util import click_version_ge_8_1
+from asynccloup.formatting._util import unstyled_len
 
 if TYPE_CHECKING:
     from .sep import RowSepPolicy, SepGenerator
 
-import click
-from click.formatting import wrap_text
+import asyncclick as click
+from asyncclick.formatting import wrap_text
 
-from cloup._util import (
+from asynccloup._util import (
     check_positive_int, identity, indent_lines, make_repr,
     pick_non_missing,
 )
 from ..typing import MISSING, Possibly
-from cloup.styling import HelpTheme, IStyle
+from asynccloup.styling import HelpTheme, IStyle
 
 Definition = Tuple[str, Union[str, Callable[[int], str]]]
 

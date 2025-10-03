@@ -4,7 +4,7 @@ Parameter types and "shortcuts" for creating commonly used types.
 import pathlib
 from typing import Type, Any
 
-import click
+import asyncclick as click
 
 
 def path(

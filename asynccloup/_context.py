@@ -6,12 +6,12 @@ from typing import (
     Any, Callable, cast, Dict, List, Optional, Type, TypeVar, TYPE_CHECKING, overload,
 )
 
-import click
+import asyncclick as click
 
-import cloup
-from cloup._util import coalesce, pick_non_missing
-from cloup.formatting import HelpFormatter
-from cloup.typing import MISSING, Possibly
+import asynccloup as cloup
+from asynccloup._util import coalesce, pick_non_missing
+from asynccloup.formatting import HelpFormatter
+from asynccloup.typing import MISSING, Possibly
 
 if TYPE_CHECKING:
     from typing_extensions import Concatenate, ParamSpec

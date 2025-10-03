@@ -1,12 +1,12 @@
 from typing import cast
 from unittest.mock import Mock
 
-import click
-from click import Context
+import asyncclick as click
+from asyncclick import Context
 from pytest import fixture
 
-import cloup
-from cloup import Command
+import asynccloup as cloup
+from asynccloup import Command
 
 
 @fixture()

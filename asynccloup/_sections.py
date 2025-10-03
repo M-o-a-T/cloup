@@ -3,10 +3,10 @@ from typing import (
     Any, Dict, Iterable, List, Optional, Sequence, Tuple, Type, TypeVar, Union,
 )
 
-import click
+import asyncclick as click
 
-from cloup._util import first_bool, pick_not_none
-from cloup.formatting import HelpSection, ensure_is_cloup_formatter
+from asynccloup._util import first_bool, pick_not_none
+from asynccloup.formatting import HelpSection, ensure_is_cloup_formatter
 
 CommandType = TypeVar('CommandType', bound=Type[click.Command])
 Subcommands = Union[Iterable[click.Command], Dict[str, click.Command]]

@@ -4,9 +4,9 @@ from typing import (
     Any, Dict, Hashable, Iterable, List, Optional, Sequence, Type, TypeVar,
 )
 
-from cloup.typing import MISSING, Possibly
+from asynccloup.typing import MISSING, Possibly
 
-click_version_tuple = tuple(importlib.metadata.version("click").split('.'))
+click_version_tuple = tuple(importlib.metadata.version("asyncclick").split('.'))
 click_major = int(click_version_tuple[0])
 click_minor = int(click_version_tuple[1])
 click_version_ge_8_1 = (click_major, click_minor) >= (8, 1)

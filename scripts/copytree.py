@@ -1,7 +1,7 @@
 import shutil
 
-import click
-from click import argument, command
+import asyncclick as click
+from asyncclick import argument, command
 
 
 @command(no_args_is_help=True)

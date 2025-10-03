@@ -2,8 +2,8 @@ from unittest.mock import Mock
 
 import pytest
 
-import cloup
-from cloup import Context
+import asynccloup as cloup
+from asynccloup import Context
 from tests.util import parametrize
 
 

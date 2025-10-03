@@ -6,15 +6,15 @@ from typing import (
     Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple, overload,
 )
 
-import click
-from click import Option, Parameter
+import asyncclick as click
+from asyncclick import Option, Parameter
 
-import cloup
-from cloup._params import option, make_arg_metavar
-from cloup._util import first_bool, make_repr
-from cloup.constraints import Constraint
-from cloup.formatting import HelpSection, ensure_is_cloup_formatter
-from cloup.typing import Decorator, F
+import asynccloup as cloup
+from asynccloup._params import option, make_arg_metavar
+from asynccloup._util import first_bool, make_repr
+from asynccloup.constraints import Constraint
+from asynccloup.formatting import HelpSection, ensure_is_cloup_formatter
+from asynccloup.typing import Decorator, F
 
 
 class OptionGroup:

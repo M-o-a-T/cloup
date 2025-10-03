@@ -3,11 +3,11 @@ Show-casing the "Positional arguments" help section.
 """
 from pprint import pprint
 
-import cloup
-from cloup import option, option_group
+import asynccloup as cloup
+from asynccloup import option, option_group
 
 
-@cloup.command(name='cloup', show_constraints=True)
+@cloup.command(name='asynccloup', show_constraints=True)
 @cloup.argument('input_path', help="Input path")
 @cloup.argument('out_path', help="Output path")
 @option_group(

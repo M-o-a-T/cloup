@@ -1,11 +1,11 @@
 """
 Example of option groups, "flat style".
 """
-import click
+import asyncclick as click
 
-import cloup
-from cloup import OptionGroup, option
-from cloup.constraints import If, RequireAtLeast, mutually_exclusive
+import asynccloup as cloup
+from asynccloup import OptionGroup, option
+from asynccloup.constraints import If, RequireAtLeast, mutually_exclusive
 
 _input = OptionGroup(
     'Input options',

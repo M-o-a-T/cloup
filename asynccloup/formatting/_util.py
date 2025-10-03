@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
-import click
+import asyncclick as click
 
 if TYPE_CHECKING:
-    import cloup
+    import asynccloup as cloup
 
 FORMATTER_TYPE_ERROR = """
 since Cloup v0.8, this class relies on `cloup.HelpFormatter` to align help
@@ -17,7 +17,7 @@ of extending `click.HelpFormatter`.
 
 
 def ensure_is_cloup_formatter(formatter: click.HelpFormatter) -> 'cloup.HelpFormatter':
-    from cloup import HelpFormatter
+    from asynccloup import HelpFormatter
     if isinstance(formatter, HelpFormatter):
         return formatter
     raise TypeError(FORMATTER_TYPE_ERROR)

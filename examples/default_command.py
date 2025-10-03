@@ -4,9 +4,9 @@ This example:
 - was written in response to a StackOverflow question, not because I think it's
   a good idea to have groups with default command; I tend to not recommend them.
 """
-import click
+import asyncclick as click
 
-import cloup
+import asynccloup as cloup
 from click_default_group import DefaultGroup
 
 

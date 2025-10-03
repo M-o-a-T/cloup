@@ -28,9 +28,9 @@ from typing import (
     Type, TypeVar, Union, cast, overload, MutableMapping, Mapping,
 )
 
-import click
+import asyncclick as click
 
-import cloup
+import asynccloup as cloup
 from ._context import Context
 from ._option_groups import OptionGroupMixin
 from ._sections import Section, SectionMixin
@@ -191,7 +191,7 @@ class Group(SectionMixin, Command, click.Group):
             return name
         return self.alias2name.get(name)
 
-    def resolve_command(
+    async def resolve_command(
         self, ctx: click.Context, args: List[str]
     ) -> Tuple[Optional[str], Optional[click.Command], List[str]]:
         normalized_name = self.resolve_command_name(ctx, args[0])
@@ -202,7 +202,7 @@ class Group(SectionMixin, Command, click.Group):
             # passing the "name" argument.
             args[0] = normalized_name
         try:
-            return super().resolve_command(ctx, args)
+            return await super().resolve_command(ctx, args)
         except click.UsageError as error:
             new_error = self.handle_bad_command_name(
                 bad_name=args[0],

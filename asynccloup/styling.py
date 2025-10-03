@@ -7,10 +7,10 @@ import dataclasses as dc
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Optional
 
-import click
+import asyncclick as click
 
-from cloup._util import FrozenSpace, click_version_tuple, delete_keys, identity
-from cloup.typing import MISSING, Possibly
+from asynccloup._util import FrozenSpace, click_version_tuple, delete_keys, identity
+from asynccloup.typing import MISSING, Possibly
 
 IStyle = Callable[[str], str]
 """A callable that takes a string and returns a styled version of it."""

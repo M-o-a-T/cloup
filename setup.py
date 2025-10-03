@@ -15,10 +15,10 @@ def make_long_description(write_file=False):
 
 
 setup(
-    name='cloup',
+    name='asynccloup',
     setup_requires=['setuptools_scm'],
     use_scm_version={
-        'write_to': 'cloup/_version.py'
+        'write_to': 'asynccloup/_version.py'
     },
     author='Gianluca Gippetto',
     author_email='gianluca.gippetto@gmail.com',
@@ -26,7 +26,7 @@ setup(
                 "sections and help themes.",
     long_description_content_type='text/x-rst',
     long_description=make_long_description(),
-    url='https://github.com/janLuke/cloup',
+    url='https://github.com/M-o-a-T/asynccloup',
     license="BSD 3-Clause",
     keywords=['CLI', 'click', 'argument groups', 'option groups', 'constraints',
               'help colors', 'help themes', 'help styles'],
@@ -41,12 +41,13 @@ setup(
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
     ],
-    packages=find_packages(include=['cloup', 'cloup.*']),
+    packages=find_packages(include=['asynccloup', 'asynccloup.*']),
     zip_safe=False,
     include_package_data=True,
     python_requires='>=3.9',
     install_requires=[
-        'click >= 8.0, < 9.0',
+        'anyio >= 4.10, < 5.0',
+        'asyncclick >= 8.0, < 9.0',
         'typing_extensions; python_version<="3.10"',
     ],
 )

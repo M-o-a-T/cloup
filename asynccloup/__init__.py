@@ -7,7 +7,7 @@ __email__ = 'gianluca.gippetto@gmail.com'
 __version__ = _version.version
 __version_tuple__ = _version.version_tuple
 
-from click import (
+from asyncclick import (
     # decorators
     confirmation_option,
     help_option,

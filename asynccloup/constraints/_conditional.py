@@ -3,7 +3,7 @@ This modules contains classes for creating conditional constraints.
 """
 from typing import Optional, Sequence, Union
 
-from click import Context, Parameter
+from asyncclick import Context, Parameter
 
 from ._core import Constraint
 from .conditions import AllSet, IsSet, Predicate

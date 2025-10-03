@@ -2,15 +2,15 @@
 from textwrap import dedent
 from typing import cast
 
-import click
+import asyncclick as click
 import pytest
-from click import pass_context
+from asyncclick import pass_context
 
-import cloup
-from cloup import OptionGroup, option, option_group
-from cloup._util import pick_non_missing, reindent
-from cloup.constraints import RequireAtLeast, mutually_exclusive
-from cloup.typing import MISSING
+import asynccloup as cloup
+from asynccloup import OptionGroup, option, option_group
+from asynccloup._util import pick_non_missing, reindent
+from asynccloup.constraints import RequireAtLeast, mutually_exclusive
+from asynccloup.typing import MISSING
 from tests.util import (make_options, new_dummy_func, parametrize, pick_first_bool)
 
 

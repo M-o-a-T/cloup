@@ -1,6 +1,6 @@
 import pytest
 
-from cloup._util import check_positive_int, coalesce, first_bool, make_repr
+from asynccloup._util import check_positive_int, coalesce, first_bool, make_repr
 
 
 def test_make_repr():

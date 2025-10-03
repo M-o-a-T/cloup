@@ -3,10 +3,10 @@ Types for parameter decorators are in this stub for convenience of implementatio
 """
 from typing import Any, Callable, List, Optional, Sequence, Tuple, Type, TypeVar, Union
 
-import click
-from click.shell_completion import CompletionItem
+import asyncclick as click
+from asyncclick.shell_completion import CompletionItem
 
-from cloup import OptionGroup
+from asynccloup import OptionGroup
 
 F = TypeVar('F', bound=Callable[..., Any])
 P = TypeVar('P', bound=click.Parameter)

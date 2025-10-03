@@ -3,12 +3,12 @@ from typing import Sequence
 from unittest import mock
 from unittest.mock import Mock
 
-import click
+import asyncclick as click
 import pytest
-from click import Command, Context, Parameter
+from asyncclick import Command, Context, Parameter
 from pytest import mark
 
-from cloup.constraints import (
+from asynccloup.constraints import (
     AcceptAtMost,
     AcceptBetween,
     Constraint,
@@ -18,11 +18,12 @@ from cloup.constraints import (
     RequireExactly,
     require_all,
 )
-from cloup.constraints.exceptions import ConstraintViolated, UnsatisfiableConstraint
+from asynccloup.constraints.exceptions import ConstraintViolated, UnsatisfiableConstraint
 from tests.util import (
     make_context, make_fake_context, make_options, parametrize, should_raise,
 )
 
+pytestmark = mark.anyio
 
 class FakeConstraint(Constraint):
     """Sometimes it's useful to use
@@ -59,7 +60,7 @@ class FakeConstraint(Constraint):
 
 class TestBaseConstraint:
     def test_rephrased_calls_Rephraser_correctly(self):
-        with mock.patch('cloup.constraints._core.Rephraser') as rephraser_cls:
+        with mock.patch('asynccloup.constraints._core.Rephraser') as rephraser_cls:
             cons = FakeConstraint()
             cons.rephrased(help='ciao')
             rephraser_cls.assert_called_with(cons, help='ciao', error=None)
@@ -82,8 +83,8 @@ class TestBaseConstraint:
 
     @parametrize(
         ['ctx_kwargs', 'should_check'],
-        pytest.param(dict(cls=click.Context), True, id='click.Context [no setting]'),
-        pytest.param(dict(), True, id='cloup.Context [default]'),
+        pytest.param(dict(cls=click.Context), True, id='asyncclick.Context [no setting]'),
+        pytest.param(dict(), True, id='asynccloup.Context [default]'),
         pytest.param(dict(check_constraints_consistency=False), False, id='disabled'),
     )
     def test_check_consistency_is_called_unless_disabled(self, ctx_kwargs, should_check):
@@ -165,8 +166,8 @@ class TestRequireAtLeast:
         with pytest.raises(UnsatisfiableConstraint):
             check_consistency(make_options('ab'))
 
-    def test_check(self, sample_cmd: Command):
-        ctx = make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
+    async def test_check(self, sample_cmd: Command):
+        ctx = await make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
         check = partial(RequireAtLeast(2).check, ctx=ctx)
         check(['str_opt', 'int_opt', 'bool_opt'])  # str-opt and bool-opt
         check(['arg1', 'int_opt', 'def1'])  # arg1 and def1
@@ -190,8 +191,8 @@ class TestAcceptAtMost:
         with pytest.raises(UnsatisfiableConstraint):
             check_consistency(make_options('abc', required=True))
 
-    def test_check(self, sample_cmd: Command):
-        ctx = make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
+    async def test_check(self, sample_cmd: Command):
+        ctx = await make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
         check = partial(AcceptAtMost(2).check, ctx=ctx)
         check(['str_opt', 'int_opt', 'bool_opt'])  # str-opt and bool-opt
         check(['arg1', 'int_opt', 'flag'])  # arg1
@@ -217,8 +218,8 @@ class TestRequireExactly:
         with pytest.raises(UnsatisfiableConstraint):
             check_consistency(make_options('abcde', required=True))
 
-    def test_check(self, sample_cmd: Command):
-        ctx = make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
+    async def test_check(self, sample_cmd: Command):
+        ctx = await make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0')
         check = partial(RequireExactly(2).check, ctx=ctx)
         check(['str_opt', 'int_opt', 'bool_opt'])  # str-opt and bool-opt
         check(['arg1', 'int_opt', 'bool_opt'])  # arg1 and bool-opt
@@ -251,8 +252,8 @@ class TestAcceptBetween:
         with pytest.raises(UnsatisfiableConstraint):
             check_consistency(make_options('abcde', required=True))  # too many required
 
-    def test_check(self, sample_cmd: Command):
-        ctx = make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0 --flag --mul1=4')
+    async def test_check(self, sample_cmd: Command):
+        ctx = await make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0 --flag --mul1=4')
         check = partial(AcceptBetween(2, 4).check, ctx=ctx)
         check(['str_opt', 'int_opt', 'bool_opt'])  # str-opt and bool-opt
         check(['arg1', 'int_opt', 'flag'])  # arg1, bool-opt and flag
@@ -270,8 +271,8 @@ class TestRequiredAll:
     def test_check_consistency(self):
         require_all.check_consistency(make_options('abc'))
 
-    def test_check(self, sample_cmd: Command):
-        ctx = make_context(sample_cmd, 'arg1 --str-opt=0 --bool-opt=0')
+    async def test_check(self, sample_cmd: Command):
+        ctx = await make_context(sample_cmd, 'arg1 --str-opt=0 --bool-opt=0')
         check = partial(require_all.check, ctx=ctx)
         check(['arg1'])
         check(['str_opt'])
