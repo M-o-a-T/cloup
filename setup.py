@@ -20,10 +20,10 @@ setup(
     use_scm_version={
         'write_to': 'asynccloup/_version.py'
     },
-    author='Gianluca Gippetto',
-    author_email='gianluca.gippetto@gmail.com',
-    description="Adds features to Click: option groups, constraints, subcommand "
-                "sections and help themes.",
+    author='Matthias Urlichs',
+    author_email='matthias@urlichs.de',
+    description="Adds features to AsyncClick: option groups, constraints, subcommand "
+                "sections and help themes. A fork of Gianluca Gippetto's 'Cloup'.",
     long_description_content_type='text/x-rst',
     long_description=make_long_description(),
     url='https://github.com/M-o-a-T/asynccloup',
