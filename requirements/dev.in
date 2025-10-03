@@ -5,3 +5,6 @@ mypy
 tox < 4
 twine
 sphinx-autobuild
+anyio
+trio
+asyncclick

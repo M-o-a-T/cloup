@@ -8,12 +8,6 @@ from pytest import fixture
 from tests.example_command import make_example_command
 from tests.example_group import make_example_group
 
-@fixture()
-def runner():
-    runner = CliRunner()
-    runner.invoke = partial(runner.invoke, catch_exceptions=False)
-    return runner
-
 
 @fixture(scope='session')
 def get_example_command():
@@ -31,9 +25,12 @@ def get_example_group():
 
     return get_group
 
+
 class SyncCliRunner(CliRunner):
     def invoke(self, *a, _sync=False, **k):
         fn = super().invoke
+        k.setdefault("catch_exceptions", False)
+
         if _sync:
             return fn(*a, **k)
 
@@ -41,21 +38,23 @@ class SyncCliRunner(CliRunner):
         result = None
 
         def f():
-            nonlocal result, fn
+            nonlocal result
 
             async def r():
                 return await fn(*a, **k)
 
-            result = anyio_run(r)  ## , backend="trio")
+            result = anyio_run(r)  # , backend="trio")
 
         t = Thread(target=f, name="TEST")
         t.start()
         t.join()
         return result
 
+
 @fixture(scope="function")
 def runner(request):
     return SyncCliRunner()
+
 
 @fixture(scope="function")
 def arunner(request):

@@ -25,6 +25,7 @@ from tests.util import (
 
 pytestmark = mark.anyio
 
+
 class FakeConstraint(Constraint):
     """Sometimes it's useful to use
 
@@ -253,7 +254,8 @@ class TestAcceptBetween:
             check_consistency(make_options('abcde', required=True))  # too many required
 
     async def test_check(self, sample_cmd: Command):
-        ctx = await make_context(sample_cmd, 'a1 --str-opt=ciao --bool-opt=0 --flag --mul1=4')
+        ctx = await make_context(sample_cmd,
+                                 'a1 --str-opt=ciao --bool-opt=0 --flag --mul1=4')
         check = partial(AcceptBetween(2, 4).check, ctx=ctx)
         check(['str_opt', 'int_opt', 'bool_opt'])  # str-opt and bool-opt
         check(['arg1', 'int_opt', 'flag'])  # arg1, bool-opt and flag
